@@ -10,6 +10,19 @@ export const prismaErrorMiddleware = (
 ) => {
   if (err instanceof PrismaClientKnownRequestError) {
     switch (err.code) {
+      case "P2002": {
+        if (
+          err.meta &&
+          typeof err.meta === "object" &&
+          "modelName" in err.meta
+        ) {
+          throw new HttpError(
+            "Duplicate Key Error: " + err.meta.modelName,
+            409,
+          );
+        }
+      }
+
       default: {
         throw new HttpError("Database Error", 500, { code: err.code });
       }
