@@ -5,6 +5,7 @@ import { mainErrorMiddleware } from "./middlewares/errors/main-error.middleware.
 import { authRoute } from "./routes/auth.route.js";
 import { todoRoute } from "./routes/todo.route.js";
 import { zodErrorMiddleware } from "./middlewares/errors/zod-error.middleware.js";
+import { prismaErrorMiddleware } from "./middlewares/errors/prisma-error.middleware.js";
 
 const app = express();
 
@@ -20,6 +21,7 @@ app.use("/todos", todoRoute);
 app.use(notFoundMiddleware);
 
 app.use(zodErrorMiddleware);
+app.use(prismaErrorMiddleware);
 app.use(mainErrorMiddleware);
 
 app.listen(4000, (err: unknown) => {

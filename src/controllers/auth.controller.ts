@@ -17,7 +17,6 @@ const register = async (req: Request, res: Response) => {
 
   await prisma.user.create({ data });
 
-  console.log("data.password", data.password);
   res.json({
     success: true,
     message: "register",
