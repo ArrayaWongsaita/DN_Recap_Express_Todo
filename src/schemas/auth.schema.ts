@@ -7,7 +7,7 @@ const userSchema = z.object({
 });
 
 export const registerSchema = userSchema.omit({ user: true });
-export const loginSchema = registerSchema;
+export const loginSchema = userSchema.omit({ user: true });
 
 // export const loginSchema = registerSchema.omit({
 //   user: true,

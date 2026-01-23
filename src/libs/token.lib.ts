@@ -11,7 +11,9 @@ export function signToken(payload: JwtPayload) {
 export function verifyToken(token: string): JwtPayload {
   const decoded = jwt.verify(token, env.JWT_SECRET);
 
-  if (typeof decoded === "string") throw new Error("invalid token payload");
+  if (typeof decoded === "string") {
+    throw new Error("invalid token payload");
+  }
 
   return decoded;
 }
