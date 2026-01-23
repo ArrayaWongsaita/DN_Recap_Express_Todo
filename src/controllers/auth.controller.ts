@@ -42,6 +42,7 @@ const register = async (req: Request, res: Response) => {
   });
 };
 const getUserProfile = (req: Request, res: Response) => {
+  console.log("req.user", req.user); // log
   res.json({
     success: true,
     message: "userProfile",
