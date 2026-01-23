@@ -1,6 +1,6 @@
 import z from "zod";
 import { envSchema } from "../schemas/env.schema.js";
-import "dotenv/config";
+// import "dotenv/config";
 
 const { success, data, error } = envSchema.safeParse(process.env);
 
