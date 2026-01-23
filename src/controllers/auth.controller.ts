@@ -3,7 +3,7 @@ import { HttpError } from "../exceptions/http.exception.js";
 import { loginSchema, registerSchema } from "../schemas/auth.schema.js";
 import bcrypt from "bcrypt";
 import { prisma } from "../db/prisma.js";
-import { compareHash } from "../libs/hash.lib.js";
+import { compareHash, hashString } from "../libs/hash.lib.js";
 import { signToken } from "../libs/token.lib.js";
 
 const login = async (req: Request, res: Response) => {
@@ -32,7 +32,7 @@ const login = async (req: Request, res: Response) => {
 const register = async (req: Request, res: Response) => {
   const data = registerSchema.parse(req.body);
 
-  data.password = await bcrypt.hash(data.password, 11);
+  data.password = await hashString(data.password);
 
   await prisma.user.create({ data });
 
