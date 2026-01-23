@@ -1,10 +1,12 @@
 import type { Request, Response } from "express";
-import { HttpError } from "../exceptions/http.exception.js";
+
 import { loginSchema, registerSchema } from "../schemas/auth.schema.js";
 import bcrypt from "bcrypt";
 import { prisma } from "../db/prisma.js";
 import { compareHash, hashString } from "../libs/hash.lib.js";
 import { signToken } from "../libs/token.lib.js";
+import { HttpError } from "../exceptions/http.exception.js";
+import { getUserInRequest } from "../utils/getUserInRequest.js";
 
 const login = async (req: Request, res: Response) => {
   // 1 : validate schema
@@ -41,9 +43,16 @@ const register = async (req: Request, res: Response) => {
     message: "register",
   });
 };
-const getUserProfile = (req: Request, res: Response) => {
-  console.log("req.user", req.user); // log
+const getUserProfile = async (req: Request, res: Response) => {
+  const userInRequest = getUserInRequest(req);
+
+  const user = await prisma.user.findUnique({
+    where: { id: userInRequest.userId },
+    omit: { password: true },
+  });
+
   res.json({
+    data: user,
     success: true,
     message: "userProfile",
   });
