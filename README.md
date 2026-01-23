@@ -38,3 +38,19 @@ app.listen(4000, (err: unknown) => {
   console.log(`server is running on port ${4000}`);
 });
 ```
+
+# init prisma
+
+step 1 : pnpm i -D prisma
+step 2 : pnpm prisma init
+step 3 : create model at prisma/schema.prisma
+step 3 : setup env
+step 3 : pnpm install @types/node @types/pg --save-dev
+step 3 : pnpm install @prisma/client @prisma/adapter-pg pg dotenv
+step 3 : pnpm prisma migrate dev --name init
+
+# setup
+
+step 1 : pnpm i zod
+step 2 : pnpm i bcrypt
+step 3 : pnpm i -D @types/bcrypt

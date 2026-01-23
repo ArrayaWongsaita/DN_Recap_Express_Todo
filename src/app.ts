@@ -4,8 +4,12 @@ import { notFoundMiddleware } from "./middlewares/not-found.middleware.js";
 import { mainErrorMiddleware } from "./middlewares/errors/main-error.middleware.js";
 import { authRoute } from "./routes/auth.route.js";
 import { todoRoute } from "./routes/todo.route.js";
+import { zodErrorMiddleware } from "./middlewares/errors/zod-error.middleware.js";
 
 const app = express();
+
+// setup
+app.use(express.json());
 
 // auth
 app.use("/auth", authRoute);
@@ -14,6 +18,8 @@ app.use("/auth", authRoute);
 app.use("/todos", todoRoute);
 
 app.use(notFoundMiddleware);
+
+app.use(zodErrorMiddleware);
 app.use(mainErrorMiddleware);
 
 app.listen(4000, (err: unknown) => {
