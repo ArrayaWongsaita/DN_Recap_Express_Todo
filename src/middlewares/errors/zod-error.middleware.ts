@@ -9,8 +9,9 @@ export const zodErrorMiddleware = (
   next: NextFunction,
 ) => {
   if (err instanceof ZodError) {
-    const detail = z.flattenError(err).fieldErrors;
-    throw new HttpError("Validation Error", 400, detail);
+    const details = z.flattenError(err);
+    const message = details.formErrors[0] || "Validation Error";
+    throw new HttpError(message, 400, details.fieldErrors);
   }
 
   next(err); // ถ้าไม่ใช้

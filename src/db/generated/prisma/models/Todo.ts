@@ -214,6 +214,7 @@ export type TodoOrderByWithRelationInput = {
 
 export type TodoWhereUniqueInput = Prisma.AtLeast<{
   id?: string
+  id_userId?: Prisma.TodoIdUserIdCompoundUniqueInput
   AND?: Prisma.TodoWhereInput | Prisma.TodoWhereInput[]
   OR?: Prisma.TodoWhereInput[]
   NOT?: Prisma.TodoWhereInput | Prisma.TodoWhereInput[]
@@ -224,7 +225,7 @@ export type TodoWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"Todo"> | Date | string
   userId?: Prisma.StringFilter<"Todo"> | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
-}, "id">
+}, "id" | "id_userId">
 
 export type TodoOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -329,6 +330,11 @@ export type TodoListRelationFilter = {
 
 export type TodoOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type TodoIdUserIdCompoundUniqueInput = {
+  id: string
+  userId: string
 }
 
 export type TodoCountOrderByAggregateInput = {

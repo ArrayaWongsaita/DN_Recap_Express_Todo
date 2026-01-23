@@ -7,6 +7,7 @@ export const mainErrorMiddleware = (
   res: Response,
   next: NextFunction,
 ) => {
+  console.log(err);
   let message = "internal server error";
   let statusCode = 500;
   let detail = null;
