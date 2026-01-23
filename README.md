@@ -54,3 +54,5 @@ step 3 : pnpm prisma migrate dev --name init
 step 1 : pnpm i zod
 step 2 : pnpm i bcrypt
 step 3 : pnpm i -D @types/bcrypt
+step 4 : pnpm i jsonwebtoken
+step 4 : pnpm i -D @types/jsonwebtoken
