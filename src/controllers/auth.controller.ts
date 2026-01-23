@@ -1,7 +1,6 @@
 import type { Request, Response } from "express";
 
 import { loginSchema, registerSchema } from "../schemas/auth.schema.js";
-import bcrypt from "bcrypt";
 import { prisma } from "../db/prisma.js";
 import { compareHash, hashString } from "../libs/hash.lib.js";
 import { signToken } from "../libs/token.lib.js";
@@ -44,13 +43,16 @@ const register = async (req: Request, res: Response) => {
   });
 };
 const getUserProfile = async (req: Request, res: Response) => {
+  // 1 : get user in req form authenticate
   const userInRequest = getUserInRequest(req);
 
+  // 2 : find user in db
   const user = await prisma.user.findUnique({
     where: { id: userInRequest.userId },
     omit: { password: true },
   });
 
+  // send user
   res.json({
     data: user,
     success: true,
